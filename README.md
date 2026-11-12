@@ -119,31 +119,6 @@ URBANTIS/
 
 ---
 
-## 🛠️ Building & Running
-
-### Requirements
-- A modern C++ compiler (`g++`, `clang++`, or `cl` supporting C++14 or higher).
-- Windows, Linux, or macOS.
-- **No external libraries required!** (Pure C++ Standard Library).
-
-### Build with `build.bat` (Windows)
-```cmd
-build.bat
-```
-
-### Build with `make` (Linux / macOS / MinGW)
-```bash
-make
-```
-
-### Direct Compilation with `g++`
-```bash
-g++ -std=c++14 -O3 -Wall -Wextra -Iinclude src/*.cpp -o bin/urbantis.exe
-g++ -std=c++14 -O3 -Wall -Wextra -Iinclude src/CityGraph.cpp src/TrafficEngine.cpp src/ServiceAssignment.cpp src/EmergencyManager.cpp src/ThreatDetector.cpp src/ImpactAnalyzer.cpp src/ResponseOptimizer.cpp tests/benchmark.cpp -o bin/test_suite.exe
-```
-
----
-
 ## 🎮 Running Modes
 
 ### 1. Interactive Console Simulation Loop
