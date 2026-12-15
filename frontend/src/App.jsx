@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import './App.css';
+import './styles/App.css';
 import {
   PUNE_INTERSECTIONS,
-  PUNE_ROADS,
-  PUNE_HOSPITALS,
   PUNE_GATEWAYS,
   INITIAL_AMBULANCES
-} from './puneData';
+} from './data/puneData';
 import {
   computeAStar,
   computeDijkstra,
@@ -14,9 +12,9 @@ import {
   optimizeSignalWebster,
   selectOptimalHospital,
   evaluateParetoStrategies
-} from './puneSimulation';
-import PuneLiveMap from './PuneLiveMap';
-import urbantisLogo from './assets/urbantis_logo_cropped.png';
+} from './engine/puneSimulation';
+import PuneLiveMap from './components/PuneLiveMap';
+import urbantisLogo from './assets/urbantis-logo.png';
 
 export default function App() {
   // Navigation View: 'launcher' (Initial Welcome Screen) or 'workstation' (Live GIS Workstation)
@@ -121,8 +119,6 @@ export default function App() {
               newStatus = `PATROLLING // SECTOR ${amb.id}`;
             }
           }
-
-          const targetObj = PUNE_INTERSECTIONS.find(n => n.id === nextTarget) || uNode;
 
           return {
             ...amb,

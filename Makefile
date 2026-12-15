@@ -1,22 +1,30 @@
-CXX = g++
-CXXFLAGS = -std=c++14 -O3 -Wall -Wextra -Iinclude
-SRCDIR = src
-INCDIR = include
-BINDIR = bin
+CXX      := g++
+CXXFLAGS := -std=c++14 -O3 -Wall -Wextra -Icore/include
+SRCDIR   := core/src
+TESTDIR  := core/tests
+BINDIR   := bin
 
-SOURCES = $(wildcard $(SRCDIR)/*.cpp)
-OBJECTS = $(SOURCES:.cpp=.o)
-TEST_SOURCES = tests/benchmark.cpp $(filter-out $(SRCDIR)/main.cpp, $(SOURCES))
+ifeq ($(OS),Windows_NT)
+  EXT := .exe
+else
+  EXT :=
+endif
 
-TARGET = $(BINDIR)/urbantis.exe
-TEST_TARGET = $(BINDIR)/test_suite.exe
+SOURCES      := $(wildcard $(SRCDIR)/*.cpp)
+OBJECTS      := $(SOURCES:.cpp=.o)
+CORE_OBJECTS := $(filter-out $(SRCDIR)/main.o, $(OBJECTS))
+
+TARGET      := $(BINDIR)/urbantis$(EXT)
+TEST_TARGET := $(BINDIR)/test_suite$(EXT)
+
+.PHONY: all test benchmark showcase clean
 
 all: $(TARGET) $(TEST_TARGET)
 
 $(TARGET): $(OBJECTS) | $(BINDIR)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-$(TEST_TARGET): $(TEST_SOURCES) | $(BINDIR)
+$(TEST_TARGET): $(TESTDIR)/benchmark.cpp $(CORE_OBJECTS) | $(BINDIR)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 %.o: %.cpp
@@ -25,7 +33,14 @@ $(TEST_TARGET): $(TEST_SOURCES) | $(BINDIR)
 $(BINDIR):
 	mkdir -p $(BINDIR)
 
-clean:
-	rm -f $(SRCDIR)/*.o $(BINDIR)/*.exe
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
 
-.PHONY: all clean
+benchmark: $(TARGET)
+	./$(TARGET) --benchmark
+
+showcase: $(TARGET)
+	./$(TARGET) --showcase
+
+clean:
+	rm -f $(SRCDIR)/*.o $(BINDIR)/urbantis $(BINDIR)/urbantis.exe $(BINDIR)/test_suite $(BINDIR)/test_suite.exe

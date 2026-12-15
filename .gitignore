@@ -2,16 +2,19 @@
 # URBANTIS - Git Ignore Configuration
 # ==============================================================================
 
-# Compiled C++ Executables and Objects
-bin/*.exe
-bin/*.o
-bin/*.obj
-bin/*.pdb
-bin/*.ilk
-!bin/.gitkeep
+# Compiled C++ Executables, CMake & Build Artifacts
+bin/
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
 *.exe
 *.o
 *.obj
+*.pdb
+*.ilk
+*.a
+*.lib
 
 # Packaged Standalone Electron Desktop App (~250MB+)
 dist_app/
@@ -29,6 +32,7 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 frontend/dist-electron/
+frontend/*.local
 
 # Logs & Diagnostics
 *.log

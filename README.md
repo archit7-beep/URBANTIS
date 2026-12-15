@@ -1,55 +1,53 @@
-# URBANTIS: Intelligent Cyber-Resilient Smart City & Emergency Simulator
+# URBANTIS: Cyber-Resilient Smart City & Emergency Operations Platform
 
-[![Language: C++14/C++17](https://img.shields.io/badge/Language-C%2B%2B14%20%2F%20C%2B%2B17-blue.svg)](#)
-[![Build: Native C++](https://img.shields.io/badge/Build-Native%20MinGW%20%2F%20GCC-green.svg)](#)
+[![CI](https://github.com/archit7-beep/URBANTIS/actions/workflows/ci.yml/badge.svg)](https://github.com/archit7-beep/URBANTIS/actions/workflows/ci.yml)
+[![Language: C++14](https://img.shields.io/badge/Core-C%2B%2B14%20(STL)-00599C.svg)](#)
+[![Desktop: Electron + React](https://img.shields.io/badge/Workstation-Electron%20%2B%20React-2ECC71.svg)](#)
 [![Throughput: 228k+ events/sec](https://img.shields.io/badge/Throughput-228k%2B%20events%2Fsec-brightgreen.svg)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
 
-> **URBANTIS** is a high-performance, cyber-resilient smart city, traffic management, and emergency response simulator built **strictly in pure modern C++** using advanced data structures and graph algorithms.
+> **URBANTIS** is a cyber-physical smart city, adaptive traffic engineering, and 108 emergency dispatch platform combining a **zero-dependency C++14 algorithmic core** with a **native Electron + React + Leaflet command workstation** modeled on Pune City, India.
 >
-> Unlike conventional traffic twins that treat road dynamics and cybersecurity as decoupled silos, URBANTIS implements **cross-domain impact coupling**: a cyber incident on a traffic-control gateway or sensor directly cascades into physical traffic disruptions, which the system detects, analyzes, and mitigates in real time.
+> Unlike conventional traffic models that treat road dynamics and cybersecurity as isolated silos, URBANTIS models **cross-domain impact coupling**: a cyber attack on a municipal traffic gateway or controller cascades into physical road disruptions, which the platform detects in streaming telemetry, analyzes topologically, and mitigates in real time.
 
 ---
 
-## 🚀 Why URBANTIS is 10X Better
+## Core Capabilities
 
-| Feature / Metric | Conventional Traffic Models | URBANTIS |
+| Capability | Conventional Models | URBANTIS |
 | :--- | :--- | :--- |
-| **Runtime Dependencies** | Heavy Python, Node.js, external SUMO daemons | **Zero dependencies: 100% compiled native C++** |
-| **Cybersecurity Coupling** | None (traffic only) or static alert lists | **Real-time streaming dynamic graph sketch + kill-chain Trie** |
-| **Throughput** | ~500 to 2,000 events/sec | **228,000+ streaming events / second** |
-| **Graph Diagnostics** | Basic connectivity checks | **Tarjan's Articulation Points & Bridge decomposition ($\mathcal{O}(V+E)$)** |
-| **Hospital Selection** | Simple nearest-distance | **Multi-criteria: Travel time + Triage queue + Trauma level match** |
-| **Emergency Priority** | Fixed speed boost | **Dynamic green corridor preemption along active route** |
-| **Courier Allocation** | FIFO / greedy | **Bipartite matching + 2-Opt TSP stop optimization** |
-| **Incident Response** | Manual rules | **Multi-objective Pareto optimizer (4 candidate trade-offs)** |
-| **Visualization** | Heavy browser/GUI stack | **Zero-overhead ANSI color-coded terminal dashboard & ASCII map** |
+| **Algorithmic Core** | Heavy Python / external SUMO daemons | **Zero-dependency native C++14 engine (STL only)** |
+| **Cyber-Physical Coupling** | Decoupled traffic vs. static alert lists | **Streaming Count-Min sketch + Kill-Chain Trie + impact graph** |
+| **Ingestion Throughput** | ~500 – 2,000 events/sec | **228,000+ streaming events/sec in O(1) memory** |
+| **Topological Vulnerability** | Basic connectivity checks | **Tarjan's Articulation Points & Bridges (O(V + E))** |
+| **Hospital Triage** | Nearest-distance only | **Multi-criteria: travel time + triage queue + trauma tier** |
+| **Emergency Preemption** | Static speed multipliers | **Dynamic Green Wave corridor preemption + live 108 patrol** |
+| **Courier Allocation** | Greedy / FIFO | **Cost-optimized Bipartite Matching + 2-Opt TSP** |
+| **Incident Mitigation** | Fixed manual rules | **Multi-objective Pareto optimizer across 4 response policies** |
 
 ---
 
-## 🏛️ System Architecture
+## System Architecture
 
-URBANTIS links physical urban infrastructure and cyber-connected control systems through a dual-topology graph:
-
-```
+```text
 +-----------------------------------------------------------------------------------------+
 |                                    URBANTIS CORE                                        |
 +-----------------------------------------------------------------------------------------+
 |                                                                                         |
 |  [ThreatGraph Cyber Engine]                                                             |
-|   • Streaming Anomaly Detection on Dynamic Graph Streams (Count-Min Sketch, O(1) Memory)|
-|   • Multi-stage Kill-Chain Pattern Matcher (Trie & KMP Sequence Traversal)             |
+|   • Streaming Anomaly Detection on Dynamic Graph Streams (Count-Min Sketch, O(1) Space) |
+|   • Multi-stage Kill-Chain Pattern Matcher (Trie & KMP Sequence Traversal)              |
 |                                     │                                                   |
 |                                     ▼ (Ranked Alerts & Forensic Evidence)               |
 |  [Infrastructure Impact Analyzer]                                                       |
-|   • Dual-Topology Cyber-Physical Dependency Graph Mapping                              |
+|   • Dual-Topology Cyber-Physical Dependency Graph Mapping                               |
 |   • Tarjan's Articulation Points & Single Points of Failure (SPOF)                      |
 |   • Cascading Disruption & Topological Reachability Propagation                         |
 |                                     │                                                   |
 |                                     ▼ (Disruption Scorecards & Bottleneck Assessment)   |
 |  [Incident Response Optimizer]                                                          |
-|   • Pareto Multi-Objective Optimization: Delay vs. Emergency Risk vs. Cyber Exposure     |
-|   • Candidate Strategies: Passive / Hard Isolation / Surgical Failover / Green Corridor |
+|   • Pareto Multi-Objective Optimization: Delay vs. Emergency Risk vs. Cyber Exposure    |
+|   • Candidate Strategies: Passive / Full Isolation / Surgical Failover / Green Corridor |
 |                                     │                                                   |
 |                                     ▼ (Optimal Action Enacted on Live Simulation)       |
 |  +----------------------------------┴------------------------------------+              |
@@ -64,100 +62,133 @@ URBANTIS links physical urban infrastructure and cyber-connected control systems
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
-```
+```text
 URBANTIS/
-├── Makefile                     # Cross-platform makefile
-├── build.bat                    # Windows batch build script (C++ core)
-├── launch_app.bat               # Desktop Workstation one-click launcher
-├── Setup.bat                    # Desktop & Start Menu shortcut installer wizard
-├── README.md                    # Project documentation
-├── include/                     # C++ Algorithmic Core Headers
-│   ├── Types.hpp                # Core structures, records, and math primitives
-│   ├── CityGraph.hpp            # Dual-layer physical & cyber graph, Tarjan algorithms
-│   ├── TrafficEngine.hpp        # Dijkstra, A*, K-alternative routes, Webster signals
-│   ├── ServiceAssignment.hpp    # Courier allocation, Bipartite matching, 2-Opt TSP
-│   ├── EmergencyManager.hpp     # Hospital triage, ambulance dispatch, green corridors
-│   ├── ThreatDetector.hpp       # MIDAS-inspired streaming sketch, Trie, KMP
-│   ├── ImpactAnalyzer.hpp       # Cascading failure & dependency evaluation
-│   ├── ResponseOptimizer.hpp    # Multi-objective Pareto strategy evaluator
-│   ├── SimulationEngine.hpp     # Unified simulation orchestration & benchmark runner
-│   └── Dashboard.hpp            # ASCII city map & ANSI live dashboard
-├── src/                         # C++ Algorithmic Core Implementation
-│   ├── main.cpp                 # Interactive console, --benchmark, --showcase
-│   ├── CityGraph.cpp
-│   ├── TrafficEngine.cpp
-│   ├── ServiceAssignment.cpp
-│   ├── EmergencyManager.cpp
-│   ├── ThreatDetector.cpp
-│   ├── ImpactAnalyzer.cpp
-│   ├── ResponseOptimizer.cpp
-│   ├── SimulationEngine.cpp
-│   └── Dashboard.cpp
-├── frontend/                    # Native Desktop Workstation (React + Electron + Leaflet)
-│   ├── src/                     # Live GIS cartography, Pune corridors, interactive map
-│   ├── public/                  # Static assets & application icon
-│   ├── electron.js              # Native window orchestration (seamless titlebar)
-│   └── package.json             # Desktop app configuration & dependencies
-├── scripts/                     # Build & Deployment Utilities
-│   ├── build.bat                # Automated C++ compiler runner
-│   ├── Setup.bat                # Shortcut setup wizard
-│   └── create_shortcut.ps1      # PowerShell desktop shortcut generator
-├── tests/
-│   └── benchmark.cpp            # Standalone verification test suite
-├── data/
-│   ├── city_map.csv             # 25-node smart city intersection network
-│   ├── normal_events.csv        # Baseline network telemetry dataset
-│   └── incident_scenarios.csv   # Synthetic incident test cases
-└── docs/
-    ├── architecture.md          # Architectural blueprints & module definitions
-    ├── algorithms.md            # Mathematical formulations & complexity analysis
-    ├── evaluation.md            # Empirical benchmark results
-    └── URBANTIS_Plan.txt        # Comprehensive system specification & engineering design
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Automated CI: C++14 core build/tests & frontend lint/build
+├── .gitignore                     # Excludes binaries, dist_app, installers, node_modules
+├── CMakeLists.txt                 # Cross-platform CMake build configuration
+├── LICENSE                        # MIT License
+├── Makefile                       # GNU Make build, test, and benchmark targets
+├── README.md                      # Project documentation
+│
+├── core/                          # Pure C++14 Simulation & Algorithmic Core
+│   ├── include/                   # Headers: CityGraph, TrafficEngine, ThreatDetector, etc.
+│   ├── src/                       # Engine implementations & CLI entry point
+│   └── tests/                     # Standalone C++ unit assertions & benchmark harness
+│
+├── frontend/                      # Native Desktop Workstation (Electron + React + Vite)
+│   ├── electron/                  # Electron main process (borderless desktop window)
+│   ├── public/                    # Multi-resolution Windows app icon (urbantis.ico)
+│   ├── src/
+│   │   ├── assets/                # Official URBANTIS emblem asset
+│   │   ├── components/            # Interactive OpenStreetMap + Leaflet live map
+│   │   ├── data/                  # Pune 25-junction network, hospitals, gateways, 108 fleet
+│   │   ├── engine/                # Client simulation & routing module
+│   │   ├── styles/                # Command workstation & dark titlebar stylesheets
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── data/                          # Municipal road & network telemetry CSV datasets
+│   ├── city_map.csv               # 25-node urban intersection topology
+│   ├── normal_events.csv          # Baseline network traffic dataset
+│   └── incident_scenarios.csv     # Cyber attack & collision scenarios
+│
+├── docs/                          # Technical blueprints & empirical evaluations
+│   ├── architecture.md            # Dual-layer cyber-physical subsystem architecture
+│   ├── algorithms.md              # Complexity bounds & mathematical formulations
+│   ├── evaluation.md              # Empirical benchmark results
+│   └── URBANTIS_Plan.txt          # Engineering specification & design document
+│
+└── scripts/                       # Windows build, launch & desktop shortcut utilities
+    ├── build.bat                  # MinGW/GCC C++ core build script
+    ├── launch.bat                 # Desktop workstation launcher
+    ├── setup.bat                  # Desktop & Start Menu shortcut setup wizard
+    └── create-shortcut.ps1        # PowerShell shortcut generator
 ```
 
 ---
 
-## 🎮 Running Modes
+## Getting Started
 
-### 1. Interactive Console Simulation Loop
-```cmd
-.\bin\urbantis.exe
+### 1. C++14 Algorithmic Core
+
+#### Using Make (Linux / macOS / MinGW)
+```bash
+make all          # Builds bin/urbantis and bin/test_suite
+make test         # Runs unit & algorithmic assertions
+make benchmark    # Runs 100-trial empirical benchmark suite
 ```
-Provides an interactive real-time command center:
-- Step simulation ticks.
-- Inject DDoS attacks on regional gateways (`GW-NORTH-01`).
+
+#### Using CMake (Cross-Platform)
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+#### Using Windows Batch Script
+```cmd
+scripts\build.bat
+```
+
+### 2. Native Desktop Workstation (Electron + React)
+
+```bash
+cd frontend
+npm install
+npm run build     # Build production React + Vite bundle
+npm run app       # Launch native Electron desktop application
+```
+
+For hot-reload development inside Electron:
+```bash
+cd frontend
+npm run dev:app
+```
+
+---
+
+## C++ CLI Running Modes
+
+### Interactive Console Simulation
+```bash
+./bin/urbantis
+```
+- Step simulation ticks in real time.
+- Inject volumetric DDoS attacks on regional gateways (`GW-NORTH-01`).
 - Inject multi-stage cyber kill-chains on traffic controllers (`SIG-CTRL-13`).
-- Simulate multi-vehicle collisions & trigger 911 emergency dispatch.
-- Submit dynamic courier deliveries.
-- View live ASCII city map with color-coded signal states and ambulance icons.
+- Simulate traffic collisions, hospital triage, and emergency green wave dispatch.
+- View the ANSI color-coded terminal dashboard and ASCII city map.
 
-### 2. Autonomous Demonstration Showcase
-```cmd
-.\bin\urbantis.exe --showcase
+### Autonomous Demonstration Showcase
+```bash
+./bin/urbantis --showcase
 ```
-Executes a guided 5-step automated showcase displaying baseline traffic, cyber attack detection, cascading impact analysis, dynamic emergency dispatch, and benchmark verification.
 
-### 3. Comprehensive Algorithmic Benchmark Suite
-```cmd
-.\bin\urbantis.exe --benchmark
+### Algorithmic Benchmark Suite
+```bash
+./bin/urbantis --benchmark
 ```
-Runs 100 trials comparing Dijkstra vs. A*, Greedy vs. Bipartite delivery matching, MIDAS streaming throughput, and Pareto incident response scores.
 
-### 4. Unit & Algorithmic Test Suite
-```cmd
-.\bin\test_suite.exe
+### Unit Test Suite
+```bash
+./bin/test_suite
 ```
-Runs automated unit assertions verifying all DSA algorithms.
 
 ---
 
-## 📊 Benchmark Highlights
+## Benchmark Highlights
 
-```
+```text
 ==================================================================================================
-                       URBANTIS ALGORITHMIC BENCHMARK & PERFORMANCE LAB                           
+                       URBANTIS ALGORITHMIC BENCHMARK & PERFORMANCE LAB
 ==================================================================================================
 
 1. TRAFFIC ROUTING: DIJKSTRA VS A* HEURISTIC SEARCH
@@ -184,5 +215,6 @@ Runs automated unit assertions verifying all DSA algorithms.
 
 ---
 
-## 📜 License
-Released under the MIT License. Designed for academic research, education, and algorithmic demonstration.
+## License
+
+Released under the [MIT License](LICENSE). Designed for academic research, engineering demonstrations, and algorithmic benchmarking.

@@ -1,6 +1,6 @@
 // Pure JS Algorithmic Engine matching C++ URBANTIS DSA implementations
 
-import { PUNE_INTERSECTIONS, PUNE_ROADS, PUNE_HOSPITALS } from './puneData';
+import { PUNE_INTERSECTIONS, PUNE_ROADS, PUNE_HOSPITALS } from '../data/puneData';
 
 // ------------------------------------------------------------------
 // 1. Graph Algorithms: Dijkstra & Consistent A*

@@ -1,5 +1,11 @@
-const { app, BrowserWindow, Menu } = require('electron');
-const path = require('path');
+import electron from 'electron';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const { app, BrowserWindow, Menu } = electron;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 let mainWindow;
 
@@ -10,6 +16,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 720,
     title: 'URBANTIS — Pune Smart City Operations & Cyber-Resilience',
+    icon: path.join(__dirname, '..', 'public', 'urbantis.ico'),
     backgroundColor: '#121413',
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
@@ -28,9 +35,13 @@ function createWindow() {
   // Remove the default OS top menu bar entirely (no File/View/Help black bar)
   Menu.setApplicationMenu(null);
 
-  // Pure local application bundle - zero localhost web servers
-  const appPath = path.join(__dirname, 'dist', 'index.html');
-  mainWindow.loadFile(appPath);
+  if (process.env.ELECTRON_DEV === '1') {
+    mainWindow.loadURL('http://127.0.0.1:5173');
+  } else {
+    // Pure local application bundle - zero localhost web servers or network dependencies
+    const appPath = path.join(__dirname, '..', 'dist', 'index.html');
+    mainWindow.loadFile(appPath);
+  }
 
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();

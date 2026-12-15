@@ -14,18 +14,24 @@ if exist "%SCRIPT_DIR%Urbantis.exe" (
     set "TARGET_DIR=%SCRIPT_DIR%"
 ) else if exist "%SCRIPT_DIR%dist_app\Urbantis-win32-x64\Urbantis.exe" (
     set "TARGET_DIR=%SCRIPT_DIR%dist_app\Urbantis-win32-x64"
+) else if exist "%SCRIPT_DIR%..\dist_app\Urbantis-win32-x64\Urbantis.exe" (
+    for %%I in ("%SCRIPT_DIR%..\dist_app\Urbantis-win32-x64") do set "TARGET_DIR=%%~fI"
 ) else (
     echo [ERROR] Could not find Urbantis.exe.
-    echo Please make sure this file is run from the extracted application folder.
+    echo Please make sure this file is run from the extracted application folder or repository root.
     pause
     exit /b 1
 )
 
 echo [1/2] Creating Windows Desktop and Start Menu shortcuts...
-if exist "%SCRIPT_DIR%scripts\create_shortcut.ps1" (
-    set "SHORTCUT_SCRIPT=%SCRIPT_DIR%scripts\create_shortcut.ps1"
+if exist "%SCRIPT_DIR%create-shortcut.ps1" (
+    set "SHORTCUT_SCRIPT=%SCRIPT_DIR%create-shortcut.ps1"
+) else if exist "%SCRIPT_DIR%scripts\create-shortcut.ps1" (
+    set "SHORTCUT_SCRIPT=%SCRIPT_DIR%scripts\create-shortcut.ps1"
 ) else (
-    set "SHORTCUT_SCRIPT=%SCRIPT_DIR%create_shortcut.ps1"
+    echo [ERROR] Could not find create-shortcut.ps1.
+    pause
+    exit /b 1
 )
 powershell -NoProfile -ExecutionPolicy Bypass -File "!SHORTCUT_SCRIPT!" -TargetDir "!TARGET_DIR!"
 

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "main": "electron.js",
+  "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
     "app": "electron .",

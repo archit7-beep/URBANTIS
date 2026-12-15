@@ -6,10 +6,13 @@ $ErrorActionPreference = "Stop"
 
 if (-not $TargetDir -or -not (Test-Path $TargetDir)) {
     $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $parentDir = Split-Path -Parent $scriptDir
     if (Test-Path (Join-Path $scriptDir "Urbantis.exe")) {
         $TargetDir = $scriptDir
     } elseif (Test-Path (Join-Path $scriptDir "dist_app\Urbantis-win32-x64\Urbantis.exe")) {
         $TargetDir = Join-Path $scriptDir "dist_app\Urbantis-win32-x64"
+    } elseif (Test-Path (Join-Path $parentDir "dist_app\Urbantis-win32-x64\Urbantis.exe")) {
+        $TargetDir = Join-Path $parentDir "dist_app\Urbantis-win32-x64"
     } else {
         $TargetDir = $scriptDir
     }

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { PUNE_INTERSECTIONS, PUNE_ROADS } from './puneData';
+import { PUNE_INTERSECTIONS, PUNE_ROADS } from '../data/puneData';
 
 export default function PuneLiveMap({
   selectedNodeId,
