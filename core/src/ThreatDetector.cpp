@@ -1,6 +1,7 @@
 #include "ThreatDetector.hpp"
 #include <cmath>
 #include <algorithm>
+#include <limits>
 #include <sstream>
 
 namespace urbantis {

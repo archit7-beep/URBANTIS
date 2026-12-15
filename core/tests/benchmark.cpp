@@ -7,6 +7,7 @@
 #include "ResponseOptimizer.hpp"
 #include <iostream>
 #include <cassert>
+#include <cmath>
 
 using namespace urbantis;
 
